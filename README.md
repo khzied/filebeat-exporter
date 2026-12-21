@@ -153,9 +153,9 @@ or do it from your machine, logged in to both `ghcr.io` and Docker Hub:
 make dockerhub VERSION=1.0.3
 ```
 
-Images 1.0.0 to 1.0.2 were built before the repository history was rewritten:
-the commits their labels name are no longer on GitHub. The images themselves
-are unchanged.
+Releases start at 1.0.3 on ghcr.io. Images 1.0.0 to 1.0.2 were built before
+the repository history was rewritten and are no longer on ghcr.io; 1.0.2 is
+still on Docker Hub, and the commit its labels name is no longer on GitHub.
 
 ### SBOM
 
