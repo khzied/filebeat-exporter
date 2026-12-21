@@ -7,7 +7,7 @@
 set -euo pipefail
 repo=${1:-khzied/filebeat-exporter}
 github=https://github.com/${GITHUB_REPOSITORY:-khzied/filebeat-exporter}/blob/main
-short="Prometheus exporter for Filebeat 8.x and 9.x, replacing the archived trustpilot/beat-exporter"
+short="Prometheus exporter for Filebeat 8.x and 9.x"
 here=$(dirname "$0")
 
 # Docker Hub shows the README without the repository around it.
