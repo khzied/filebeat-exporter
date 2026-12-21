@@ -6,6 +6,15 @@ a release without one fails before anything is published. Versions follow
 
 ## [Unreleased]
 
+### Changed
+
+- The Docker Hub workflow reads its token from the `dockerhub` environment,
+  which only `main` can use.
+
+### Added
+
+- A security policy, `SECURITY.md`, with private vulnerability reporting.
+
 ## [1.0.3] - 2026-12-21
 
 ### Added
