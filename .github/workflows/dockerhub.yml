@@ -36,3 +36,8 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
           LATEST: ${{ inputs.latest && 'latest' || '' }}
+      - name: Update the Docker Hub description from the README
+        run: ./scripts/dockerhub-description.sh
+        env:
+          DOCKERHUB_USERNAME: khzied
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
