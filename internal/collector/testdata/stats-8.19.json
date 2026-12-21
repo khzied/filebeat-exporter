@@ -1,0 +1,203 @@
+{
+    "beat": {
+        "cgroup": {
+            "cpu": {
+                "id": "/",
+                "stats": {
+                    "periods": 0,
+                    "throttled": {
+                        "ns": 0,
+                        "periods": 0
+                    }
+                }
+            },
+            "memory": {
+                "id": "/",
+                "mem": {
+                    "usage": {
+                        "bytes": 111280128
+                    }
+                }
+            }
+        },
+        "cpu": {
+            "system": {
+                "ticks": 60,
+                "time": {
+                    "ms": 60
+                }
+            },
+            "total": {
+                "ticks": 100,
+                "time": {
+                    "ms": 100
+                },
+                "value": 100
+            },
+            "user": {
+                "ticks": 40,
+                "time": {
+                    "ms": 40
+                }
+            }
+        },
+        "handles": {
+            "limit": {
+                "hard": 1048576,
+                "soft": 1048575
+            },
+            "open": 14
+        },
+        "info": {
+            "ephemeral_id": "8247db4c-e8e3-460c-902c-330ebdf70e83",
+            "name": "filebeat",
+            "uptime": {
+                "ms": 29764
+            },
+            "version": "8.19.26"
+        },
+        "memstats": {
+            "gc_next": 28836986,
+            "memory_alloc": 18646528,
+            "memory_sys": 36907288,
+            "memory_total": 27900584,
+            "rss": 56442880
+        },
+        "runtime": {
+            "goroutines": 35
+        }
+    },
+    "filebeat": {
+        "events": {
+            "active": 0,
+            "added": 400,
+            "done": 400
+        },
+        "harvester": {
+            "closed": 0,
+            "open_files": 2,
+            "running": 2,
+            "skipped": 0,
+            "started": 2
+        },
+        "input": {
+            "log": {
+                "files": {
+                    "renamed": 0,
+                    "truncated": 0
+                }
+            }
+        }
+    },
+    "libbeat": {
+        "config": {
+            "module": {
+                "running": 0,
+                "starts": 0,
+                "stops": 0
+            },
+            "reloads": 0,
+            "scans": 0
+        },
+        "output": {
+            "batches": {
+                "split": 0
+            },
+            "events": {
+                "acked": 400,
+                "active": 0,
+                "batches": 1,
+                "dead_letter": 0,
+                "dropped": 0,
+                "duplicates": 0,
+                "failed": 0,
+                "toomany": 0,
+                "total": 400
+            },
+            "read": {
+                "bytes": 0,
+                "errors": 0
+            },
+            "type": "file",
+            "write": {
+                "bytes": 188820,
+                "errors": 0,
+                "latency": {
+                    "histogram": {
+                        "count": 400,
+                        "max": 0,
+                        "mean": 0,
+                        "median": 0,
+                        "min": 0,
+                        "p75": 0,
+                        "p95": 0,
+                        "p99": 0,
+                        "p999": 0,
+                        "stddev": 0
+                    }
+                }
+            }
+        },
+        "pipeline": {
+            "clients": 2,
+            "events": {
+                "active": 0,
+                "dropped": 0,
+                "failed": 0,
+                "filtered": 0,
+                "published": 400,
+                "retry": 0,
+                "total": 400
+            },
+            "queue": {
+                "acked": 400,
+                "added": {
+                    "bytes": 0,
+                    "events": 400
+                },
+                "consumed": {
+                    "bytes": 0,
+                    "events": 400
+                },
+                "filled": {
+                    "bytes": 0,
+                    "events": 0,
+                    "pct": 0
+                },
+                "max_bytes": 0,
+                "max_events": 3200,
+                "removed": {
+                    "bytes": 0,
+                    "events": 400
+                }
+            }
+        }
+    },
+    "registrar": {
+        "states": {
+            "cleanup": 0,
+            "current": 0,
+            "update": 0
+        },
+        "writes": {
+            "fail": 0,
+            "success": 0,
+            "total": 0
+        }
+    },
+    "system": {
+        "cpu": {
+            "cores": 10
+        },
+        "load": {
+            "1": 1.04,
+            "15": 0.19,
+            "5": 0.46,
+            "norm": {
+                "1": 0.104,
+                "15": 0.019,
+                "5": 0.046
+            }
+        }
+    }
+}

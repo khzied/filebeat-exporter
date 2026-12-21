@@ -1,0 +1,39 @@
+{
+  "beat": {
+    "cpu": {
+      "system": {"ticks": 101, "time": {"ms": 1500}},
+      "total": {"ticks": 102, "time": {"ms": 4000}, "value": 103},
+      "user": {"ticks": 104, "time": {"ms": 2500}}
+    },
+    "info": {"uptime": {"ms": 61250}},
+    "memstats": {"gc_next": 105, "memory_alloc": 106, "memory_total": 107, "rss": 108},
+    "runtime": {"goroutines": 109}
+  },
+  "filebeat": {
+    "events": {"active": 201, "added": 202, "done": 203},
+    "harvester": {"closed": 204, "open_files": 205, "running": 206, "skipped": 207, "started": 208},
+    "input": {"log": {"files": {"renamed": 209, "truncated": 210}}}
+  },
+  "libbeat": {
+    "config": {"module": {"running": 301, "starts": 302, "stops": 303}, "reloads": 304},
+    "output": {
+      "events": {"acked": 305, "active": 306, "batches": 307, "dropped": 308, "duplicates": 309, "failed": 310, "toomany": 323, "dead_letter": 324},
+      "read": {"bytes": 311, "errors": 312},
+      "type": "elasticsearch",
+      "write": {"bytes": 313, "errors": 314}
+    },
+    "pipeline": {
+      "clients": 315,
+      "events": {"active": 316, "dropped": 317, "failed": 318, "filtered": 319, "published": 320, "retry": 321},
+      "queue": {"acked": 322, "max_events": 325, "filled": {"pct": 0.75}}
+    }
+  },
+  "registrar": {
+    "states": {"cleanup": 401, "current": 402, "update": 403},
+    "writes": {"fail": 404, "success": 405, "total": 406}
+  },
+  "system": {
+    "cpu": {"cores": 501},
+    "load": {"1": 1.5, "5": 2.5, "15": 3.5, "norm": {"1": 0.1, "5": 0.2, "15": 0.3}}
+  }
+}

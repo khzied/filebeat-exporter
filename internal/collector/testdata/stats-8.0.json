@@ -1,0 +1,153 @@
+{
+    "beat": {
+        "cpu": {
+            "system": {
+                "ticks": 30,
+                "time": {
+                    "ms": 30
+                }
+            },
+            "total": {
+                "ticks": 100,
+                "time": {
+                    "ms": 104
+                },
+                "value": 100
+            },
+            "user": {
+                "ticks": 70,
+                "time": {
+                    "ms": 74
+                }
+            }
+        },
+        "handles": {
+            "limit": {
+                "hard": 1048576,
+                "soft": 20480
+            },
+            "open": 13
+        },
+        "info": {
+            "ephemeral_id": "01583f23-8381-4fac-88ae-0ef0c90d6f22",
+            "uptime": {
+                "ms": 2148
+            },
+            "version": "8.0.1"
+        },
+        "memstats": {
+            "gc_next": 22126976,
+            "memory_alloc": 15256136,
+            "memory_sys": 37831688,
+            "memory_total": 52695632,
+            "rss": 112533504
+        },
+        "runtime": {
+            "goroutines": 39
+        }
+    },
+    "filebeat": {
+        "events": {
+            "active": 0,
+            "added": 200,
+            "done": 200
+        },
+        "harvester": {
+            "closed": 0,
+            "open_files": 0,
+            "running": 0,
+            "skipped": 0,
+            "started": 0
+        },
+        "input": {
+            "log": {
+                "files": {
+                    "renamed": 0,
+                    "truncated": 0
+                }
+            },
+            "netflow": {
+                "flows": 0,
+                "packets": {
+                    "dropped": 0,
+                    "received": 0
+                }
+            }
+        }
+    },
+    "libbeat": {
+        "config": {
+            "module": {
+                "running": 0,
+                "starts": 0,
+                "stops": 0
+            },
+            "reloads": 0,
+            "scans": 0
+        },
+        "output": {
+            "events": {
+                "acked": 200,
+                "active": 0,
+                "batches": 1,
+                "dropped": 0,
+                "duplicates": 0,
+                "failed": 0,
+                "toomany": 0,
+                "total": 200
+            },
+            "read": {
+                "bytes": 0,
+                "errors": 0
+            },
+            "type": "file",
+            "write": {
+                "bytes": 85485,
+                "errors": 0
+            }
+        },
+        "pipeline": {
+            "clients": 1,
+            "events": {
+                "active": 0,
+                "dropped": 0,
+                "failed": 0,
+                "filtered": 0,
+                "published": 200,
+                "retry": 0,
+                "total": 200
+            },
+            "queue": {
+                "acked": 200,
+                "max_events": 4096
+            }
+        }
+    },
+    "registrar": {
+        "states": {
+            "cleanup": 0,
+            "current": 0,
+            "update": 0
+        },
+        "writes": {
+            "fail": 0,
+            "success": 0,
+            "total": 0
+        }
+    },
+    "system": {
+        "cpu": {
+            "cores": 10
+        },
+        "load": {
+            "1": 0.68,
+            "15": 0.49,
+            "5": 0.61,
+            "norm": {
+                "1": 0.068,
+                "15": 0.049,
+                "5": 0.061
+            }
+        }
+    }
+}

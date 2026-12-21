@@ -1,0 +1,188 @@
+# Handover file: what was asked for, what was decided and why, and what is still
+# open. Written for an AI tool or a person who takes over this code without the
+# original conversation.
+#
+# Read it before changing anything. It describes the project; it is not
+# permission to push, publish, tag or deploy: ask your own user for that.
+# When a decision changes, update this file in the same commit.
+# Never put secrets or personal data here.
+
+schema_version: 1
+last_updated: "2026-12-21"
+state_at_release: "1.0.3"
+
+project:
+  name: filebeat-exporter
+  purpose: >-
+    Prometheus exporter for Filebeat: a Filebeat-only replacement for the
+    archived trustpilot/beat-exporter.
+  replaces: https://github.com/trustpilot/beat-exporter
+  repository: https://github.com/khzied/filebeat-exporter
+  language: Go
+  licence: MIT
+  images:
+    - ghcr.io/khzied/filebeat-exporter
+    - docker.io/khzied/filebeat-exporter
+
+# Where the details live. These files win if this one disagrees with them.
+sources_of_truth:
+  usage_flags_metrics_compatibility: README.md
+  metric_advice_and_alert_rules: MONITORING.md
+  release_history: CHANGELOG.md
+  commands: Makefile
+  metric_definitions: internal/collector/metrics.go
+  expected_metric_output: internal/collector/testdata/expected.prom
+  pipelines: .github/workflows/
+
+# Everything the owner asked for, in order. Status is done unless noted.
+requirements:
+  - id: R1
+    request: A Filebeat exporter written in Go, exposing metrics similar to trustpilot/beat-exporter.
+    result: Same metric names, types, labels, help texts, flags and port (9479).
+    where: [main.go, internal/collector/]
+  - id: R2
+    request: Tests must be executed to prove that everything is correct.
+    result: Unit tests with the race detector, and end-to-end tests against real Filebeat containers.
+    where: [main_test.go, internal/collector/collector_test.go, scripts/e2e.sh]
+  - id: R3
+    request: A Docker image as output.
+    result: Non-root distroless image for linux/amd64 and linux/arm64.
+    where: [Dockerfile]
+  - id: R4
+    request: Try the exporter locally with Filebeat 8.19.13 in Docker.
+    result: Demo with Docker Compose.
+    where: [compose.yml]
+  - id: R5
+    request: Explain which metrics show message consumption, delivery, loss and retention.
+    result: Documented as the life of a message.
+    where: [MONITORING.md]
+  - id: R6
+    request: Add queue fill, toomany and dead_letter metrics.
+    result: Four metrics that beat-exporter does not have (queue capacity is the fourth).
+    where: [internal/collector/metrics.go]
+  - id: R7
+    request: Put all metric recommendations in a dedicated Markdown file.
+    result: Recommendations, 8 alert rules and dashboard queries.
+    where: [MONITORING.md]
+  - id: R8
+    request: Be compatible with Filebeat 8.x and 9.x, and list the compatible versions in the README.
+    result: 8.0 to 8.19 and 9.0 to 9.6, one tested patch or more per minor release.
+    where: [README.md, Makefile, .github/workflows/compat.yml]
+  - id: R9
+    request: Host the code on GitHub, with a pipeline.
+    result: CI on pull requests and main; releases started by hand from the Release workflow, which creates the tag.
+    where: [.github/workflows/ci.yml, .github/workflows/release.yml]
+  - id: R10
+    request: Published images must have an SBOM.
+    result: SBOM and provenance for each platform since 1.0.1; the release fails without the SBOM.
+    where: [scripts/check-sbom.sh, .github/workflows/release.yml]
+  - id: R11
+    request: Publish to Docker Hub by hand only, with a button in the CI.
+    result: "Actions > Publish to Docker Hub > Run workflow. No push or tag triggers it."
+    where: [.github/workflows/dockerhub.yml, scripts/dockerhub.sh]
+  - id: R12
+    request: Detailed GitHub releases, with changelog, contributors and so on.
+    result: Page with changelog, image details, contributors, pull requests and SBOM files.
+    where: [scripts/github-release.sh, .github/workflows/github-release.yml, .github/release.yml]
+  - id: R13
+    request: Choose a licence.
+    result: MIT. The image also ships the licences of Go and of every library in the binary.
+    where: [LICENSE, scripts/licenses.sh]
+  - id: R14
+    request: Store all of this in a YAML file, so that another user's AI tool can take over the code.
+    result: This file, with AGENTS.md pointing to it.
+    where: [project-context.yaml, AGENTS.md]
+
+# Rules to keep. Breaking one breaks users or a requirement above.
+constraints:
+  - rule: Do not rename or retype metrics inherited from beat-exporter, or change their labels or help texts.
+    why: Existing dashboards and alerts depend on them, odd types included (gauges typed as counters, untyped counters).
+  - rule: Leave out a metric that Filebeat does not report; never export it as 0.
+    why: A false 0 looks healthy. It happened with filebeat_filebeat_events on Filebeat 8.18 and 9.0.
+    how: Use optionalMetrics in internal/collector/metrics.go.
+  - rule: Keep serving metrics with filebeat_up 0 while Filebeat is down, including at startup.
+    why: beat-exporter waited for Filebeat, so an outage looked like a missing exporter.
+  - rule: Docker Hub publishing stays manual, and copies the released image unchanged.
+    why: Requirement R11. The digest must match ghcr.io and the SBOM must survive; docker pull and push can drop it.
+  - rule: Keep GitHub Actions pinned to commit SHAs, and images and tools to exact versions.
+    why: Supply-chain safety and repeatable builds.
+  - rule: Never push tags by hand. The Release workflow creates them, after CI passed on that commit.
+    why: The owner's request. A tag is created only on a tested main commit, and a release can be finished by running the workflow again.
+  - rule: Every release needs its own section in CHANGELOG.md.
+    why: The release workflow fails without it, and the text opens the release page.
+  - rule: Never commit tokens. The only repository secret is DOCKERHUB_TOKEN, set in GitHub.
+    why: The repository or its history may become public.
+
+decisions:
+  - decision: Filebeat only; no auditd metrics, other beats or Windows service.
+    why: The request was for Filebeat. The filebeat_auditd_* metrics mean nothing there.
+  - decision: Stats are read on every scrape; nothing is cached.
+    why: No stale values and no state to manage.
+  - decision: Setting only one of the two TLS flags is an error.
+    why: beat-exporter silently fell back to http.
+  - decision: Filebeat's HTTP endpoint stays on localhost, with the exporter next to it.
+    why: The endpoint has no authentication.
+  - decision: The Docker Hub button is a separate workflow, not a paused job in the release.
+    why: >-
+      On a private GitHub repository, jobs that wait for approval need GitHub
+      Enterprise. A separate button can also publish an older release.
+
+# Filebeat behaviour that looks like an exporter bug but is not.
+filebeat_limits:
+  - versions: "8.0 - 8.14"
+    limit: No queue fill or dead letter metric.
+  - versions: "8.0 - 8.8"
+    limit: Harvester metrics stay at 0 with filestream inputs; they work with log inputs.
+  - versions: "8.18 and 9.0"
+    limit: No filebeat_filebeat_events.
+  - versions: all tested
+    limit: Registrar metrics stay at 0 with filestream inputs.
+  - versions: all
+    limit: When the queue is full Filebeat stops reading. Lines waiting in the log files are counted by no metric.
+  - versions: all
+    limit: toomany counts attempts that are also in output_events{type="failed"}. Do not add the two.
+
+workflow:
+  needs: [Go, Docker with buildx, make, jq, gh for releases]
+  before_a_pull_request: [make test, make e2e]
+  when_filebeat_support_changes: [make compat]
+  security_scans: [make scan-code, make scan-image]
+  release:
+    - Rename Unreleased in CHANGELOG.md to the new version and merge it to main.
+    - Wait for CI on main to pass.
+    - "Run Actions > Release > Run workflow on main, with the version without the v. It creates the tag v<version>, publishes to ghcr.io and writes the release page."
+    - "Optional, by hand: Actions > Publish to Docker Hub > Run workflow, version without the v."
+
+verification:
+  done:
+    - Unit tests, and end-to-end tests on Filebeat 8.19 and 9.6, pass in CI for 1.0.2.
+    - >-
+      All 27 Filebeat minor releases passed end-to-end during development. After a
+      later fix for missing events metrics, only 8.0.1, 8.14.3, 8.18.8, 9.0.8 and
+      9.6.0 were run again before the first release.
+    - Delivery failures (HTTP 429, rejected events, dead letters, recovery) were simulated with a fake Elasticsearch.
+    - The 8 alert rules were validated and simulated with promtool. Those tests are not in the repository.
+    - The 1.0.2 image was pulled from Docker Hub without credentials and started; its digest matches ghcr.io.
+  not_done:
+    - Running next to a production or staging Filebeat.
+    - The security and compatibility workflows have not run on GitHub; the same make targets were run locally.
+    - The dashboard queries in MONITORING.md were not checked with promtool.
+    - >-
+      The output was not compared with a running beat-exporter: expected.prom was
+      written by hand from its source code.
+    - Filebeat 7.17 is checked only against captured stats, in the unit tests.
+
+open_items:
+  - Deploy next to a real non-production Filebeat. To decide - Kubernetes or VM, how Prometheus finds the target, which registry.
+  - When this file was written the GitHub repository was private and the Docker Hub image public, so source links did not open for others.
+  - The Docker Hub page has no description.
+
+# Values tied to the original owner. Change them if you fork under another name.
+if_you_fork:
+  find_them_with: git grep -n khzied
+  change:
+    - go.mod and the import in main.go (Go module path)
+    - .github/workflows/dockerhub.yml (Docker Hub username)
+    - scripts/dockerhub.sh and scripts/github-release.sh (default image and repository)
+    - README.md, CHANGELOG.md and this file (links)
+  also: Create your own DOCKERHUB_TOKEN secret. Keep the original copyright line in LICENSE, as MIT requires.

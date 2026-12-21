@@ -1,0 +1,15 @@
+{
+    "beat": "filebeat",
+    "binary_arch": "arm64",
+    "build_commit": "bb9ad7633fb96c506b9fe1723b91d82fc4fb6317",
+    "build_time": "2025-06-18T16:35:17.000Z",
+    "elastic_licensed": true,
+    "ephemeral_id": "0b201740-0cd8-4e65-8f4e-a203fa3826f7",
+    "gid": "1000",
+    "hostname": "9bdb561bc989",
+    "name": "9bdb561bc989",
+    "uid": "1000",
+    "username": "filebeat",
+    "uuid": "fa4b82e4-3b72-45aa-ac36-9dde451eaa26",
+    "version": "7.17.29"
+}

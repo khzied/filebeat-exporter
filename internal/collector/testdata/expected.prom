@@ -1,0 +1,116 @@
+# HELP beat_exporter_target_info target information
+# TYPE beat_exporter_target_info gauge
+beat_exporter_target_info{beat="filebeat",uri="TARGET",version="8.19.26"} 1
+# HELP filebeat_up Target up
+# TYPE filebeat_up gauge
+filebeat_up 1
+# HELP filebeat_cpu_time_seconds_total beat.cpu.time
+# TYPE filebeat_cpu_time_seconds_total counter
+filebeat_cpu_time_seconds_total{mode="system"} 1.5
+filebeat_cpu_time_seconds_total{mode="user"} 2.5
+# HELP filebeat_cpu_ticks_total beat.cpu.ticks
+# TYPE filebeat_cpu_ticks_total counter
+filebeat_cpu_ticks_total{mode="system"} 101
+filebeat_cpu_ticks_total{mode="user"} 104
+# HELP filebeat_uptime_seconds_total beat.info.uptime.ms
+# TYPE filebeat_uptime_seconds_total counter
+filebeat_uptime_seconds_total 61.25
+# HELP filebeat_memstats_gc_next_total beat.memstats.gc_next
+# TYPE filebeat_memstats_gc_next_total counter
+filebeat_memstats_gc_next_total 105
+# HELP filebeat_memstats_memory_alloc beat.memstats.memory_alloc
+# TYPE filebeat_memstats_memory_alloc gauge
+filebeat_memstats_memory_alloc 106
+# HELP filebeat_memstats_memory beat.memstats.memory_total
+# TYPE filebeat_memstats_memory gauge
+filebeat_memstats_memory 107
+# HELP filebeat_memstats_rss beat.memstats.rss
+# TYPE filebeat_memstats_rss gauge
+filebeat_memstats_rss 108
+# HELP filebeat_runtime_goroutines beat.runtime.goroutines
+# TYPE filebeat_runtime_goroutines gauge
+filebeat_runtime_goroutines 109
+# HELP filebeat_filebeat_events filebeat.events
+# TYPE filebeat_filebeat_events untyped
+filebeat_filebeat_events{event="active"} 201
+filebeat_filebeat_events{event="added"} 202
+filebeat_filebeat_events{event="done"} 203
+# HELP filebeat_filebeat_harvester filebeat.harvester
+# TYPE filebeat_filebeat_harvester untyped
+filebeat_filebeat_harvester{harvester="closed"} 204
+filebeat_filebeat_harvester{harvester="open_files"} 205
+filebeat_filebeat_harvester{harvester="running"} 206
+filebeat_filebeat_harvester{harvester="skipped"} 207
+filebeat_filebeat_harvester{harvester="started"} 208
+# HELP filebeat_filebeat_input_log filebeat.input_log
+# TYPE filebeat_filebeat_input_log untyped
+filebeat_filebeat_input_log{files="renamed"} 209
+filebeat_filebeat_input_log{files="truncated"} 210
+# HELP filebeat_libbeat_config libbeat.config.module
+# TYPE filebeat_libbeat_config gauge
+filebeat_libbeat_config{module="running"} 301
+filebeat_libbeat_config{module="starts"} 302
+filebeat_libbeat_config{module="stops"} 303
+# HELP filebeat_libbeat_config_reloads_total libbeat.config.reloads
+# TYPE filebeat_libbeat_config_reloads_total counter
+filebeat_libbeat_config_reloads_total 304
+# HELP filebeat_libbeat_output_events libbeat.output.events
+# TYPE filebeat_libbeat_output_events untyped
+filebeat_libbeat_output_events{type="acked"} 305
+filebeat_libbeat_output_events{type="active"} 306
+filebeat_libbeat_output_events{type="batches"} 307
+filebeat_libbeat_output_events{type="dropped"} 308
+filebeat_libbeat_output_events{type="duplicates"} 309
+filebeat_libbeat_output_events{type="failed"} 310
+# HELP filebeat_libbeat_output_read_bytes_total libbeat.output.read.bytes
+# TYPE filebeat_libbeat_output_read_bytes_total counter
+filebeat_libbeat_output_read_bytes_total 311
+# HELP filebeat_libbeat_output_read_errors_total libbeat.output.read.errors
+# TYPE filebeat_libbeat_output_read_errors_total counter
+filebeat_libbeat_output_read_errors_total 312
+# HELP filebeat_libbeat_output_write_bytes_total libbeat.output.write.bytes
+# TYPE filebeat_libbeat_output_write_bytes_total counter
+filebeat_libbeat_output_write_bytes_total 313
+# HELP filebeat_libbeat_output_write_errors_total libbeat.output.write.errors
+# TYPE filebeat_libbeat_output_write_errors_total counter
+filebeat_libbeat_output_write_errors_total 314
+# HELP filebeat_libbeat_output_total libbeat.output.type
+# TYPE filebeat_libbeat_output_total counter
+filebeat_libbeat_output_total{type="elasticsearch"} 1
+# HELP filebeat_libbeat_pipeline_clients libbeat.pipeline.clients
+# TYPE filebeat_libbeat_pipeline_clients gauge
+filebeat_libbeat_pipeline_clients 315
+# HELP filebeat_libbeat_pipeline_events libbeat.pipeline.events
+# TYPE filebeat_libbeat_pipeline_events untyped
+filebeat_libbeat_pipeline_events{type="active"} 316
+filebeat_libbeat_pipeline_events{type="dropped"} 317
+filebeat_libbeat_pipeline_events{type="failed"} 318
+filebeat_libbeat_pipeline_events{type="filtered"} 319
+filebeat_libbeat_pipeline_events{type="published"} 320
+filebeat_libbeat_pipeline_events{type="retry"} 321
+# HELP filebeat_libbeat_pipeline_queue libbeat.pipeline.queue
+# TYPE filebeat_libbeat_pipeline_queue untyped
+filebeat_libbeat_pipeline_queue{type="acked"} 322
+# HELP filebeat_registrar_states registrar.states
+# TYPE filebeat_registrar_states gauge
+filebeat_registrar_states{state="cleanup"} 401
+filebeat_registrar_states{state="current"} 402
+filebeat_registrar_states{state="update"} 403
+# HELP filebeat_registrar_writes registrar.writes
+# TYPE filebeat_registrar_writes gauge
+filebeat_registrar_writes{writes="fail"} 404
+filebeat_registrar_writes{writes="success"} 405
+filebeat_registrar_writes{writes="total"} 406
+# Below: not in beat-exporter.
+# HELP filebeat_libbeat_output_dead_letter_events_total Events the output sent to a dead letter index.
+# TYPE filebeat_libbeat_output_dead_letter_events_total counter
+filebeat_libbeat_output_dead_letter_events_total 324
+# HELP filebeat_libbeat_output_toomany_events_total Events the output refused because it was overloaded (HTTP 429).
+# TYPE filebeat_libbeat_output_toomany_events_total counter
+filebeat_libbeat_output_toomany_events_total 323
+# HELP filebeat_libbeat_pipeline_queue_filled_ratio Fill level of the event queue, from 0 to 1.
+# TYPE filebeat_libbeat_pipeline_queue_filled_ratio gauge
+filebeat_libbeat_pipeline_queue_filled_ratio 0.75
+# HELP filebeat_libbeat_pipeline_queue_max_events Capacity of the event queue, in events.
+# TYPE filebeat_libbeat_pipeline_queue_max_events gauge
+filebeat_libbeat_pipeline_queue_max_events 325

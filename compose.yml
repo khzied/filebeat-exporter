@@ -1,0 +1,43 @@
+# Local demo: Filebeat tailing a file that grows by one line per second, and
+# the exporter on http://localhost:9479/metrics. Build the image first: make docker
+name: filebeat-exporter-demo
+
+services:
+  log-writer:
+    image: busybox:1.37
+    command: sh -c 'i=0; while true; do i=$$((i+1)); echo "$$(date -Iseconds) demo line $$i" >> /logs/demo.log; sleep 1; done'
+    init: true
+    volumes: [logs:/logs]
+
+  filebeat:
+    image: elastic/filebeat:${FILEBEAT:-8.19.13}
+    command: filebeat -e --strict.perms=false
+    configs:
+      - source: filebeat
+        target: /usr/share/filebeat/filebeat.yml
+    volumes: [logs:/logs:ro]
+    ports: ["127.0.0.1:5066:5066"]
+
+  exporter:
+    image: filebeat-exporter:dev
+    command: -beat.uri http://filebeat:5066 -beat.timeout 5s -beat.system
+    ports: ["127.0.0.1:9479:9479"]
+    read_only: true
+    cap_drop: [ALL]
+
+volumes:
+  logs:
+
+configs:
+  filebeat:
+    content: |
+      filebeat.inputs:
+        - type: filestream
+          id: demo
+          paths: ["/logs/*.log"]
+      output.file:
+        path: /tmp/out
+        filename: out
+      http.enabled: true
+      http.host: 0.0.0.0
+      http.port: 5066

@@ -1,0 +1,13 @@
+# HELP filebeat_system_cpu_cores_total cpu cores
+# TYPE filebeat_system_cpu_cores_total counter
+filebeat_system_cpu_cores_total 501
+# HELP filebeat_system_load system load
+# TYPE filebeat_system_load gauge
+filebeat_system_load{period="1"} 1.5
+filebeat_system_load{period="5"} 2.5
+filebeat_system_load{period="15"} 3.5
+# HELP filebeat_system_load_norm system load
+# TYPE filebeat_system_load_norm gauge
+filebeat_system_load_norm{period="1"} 0.1
+filebeat_system_load_norm{period="5"} 0.2
+filebeat_system_load_norm{period="15"} 0.3
