@@ -140,29 +140,37 @@ the same version.
 ### Docker Hub
 
 Publishing is always manual, and copies the released image unchanged. Either run
-the workflow, which needs a Docker Hub access token in the repository secret
-`DOCKERHUB_TOKEN`:
+the workflow from `main`. It reads a Docker Hub access token from the secret
+`DOCKERHUB_TOKEN` of the environment `dockerhub`, which only `main` can use:
 
 ```
-gh workflow run dockerhub.yml -f version=1.0.2
+gh workflow run dockerhub.yml -f version=1.0.3
 ```
 
 or do it from your machine, logged in to both `ghcr.io` and Docker Hub:
 
 ```
-make dockerhub VERSION=1.0.2
+make dockerhub VERSION=1.0.3
 ```
+
+Images 1.0.0 to 1.0.2 were built before the repository history was rewritten:
+the commits their labels name are no longer on GitHub. The images themselves
+are unchanged.
 
 ### SBOM
 
 Read the SBOM (SPDX) of a published image, from 1.0.1 on:
 
 ```
-docker buildx imagetools inspect ghcr.io/khzied/filebeat-exporter:1.0.1 --format '{{ json .SBOM }}'
+docker buildx imagetools inspect ghcr.io/khzied/filebeat-exporter:1.0.3 --format '{{ json .SBOM }}'
 ```
 
 To copy the image to another registry, use a tool that keeps the whole index,
 such as `crane copy`: `docker pull` and `docker push` can drop the SBOM.
+
+## Security
+
+Report a vulnerability privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Licence
 
